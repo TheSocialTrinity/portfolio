@@ -256,3 +256,208 @@
 .avatar-card-three:hover img {
   transform: translateY(-10px) scale(1.12) rotate(-3deg);
 }
+
+
+/* ==========================================================================
+   INTERACTIVE & ANIMATION ENHANCEMENTS (Dynamic Micro-Interactions)
+   ========================================================================== */
+
+/* 1. Floating Header Dynamics */
+.site-header {
+  position: fixed !important;
+  transition: top 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.35s ease,
+              box-shadow 0.35s ease,
+              padding 0.35s ease !important;
+}
+
+.site-header.header-scrolled {
+  top: 12px !important;
+  height: 62px !important;
+  background: rgba(13, 13, 13, 0.94) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(244, 239, 232, 0.15) !important;
+}
+
+/* 2. Interactive Button & Action Arrow Nudge */
+.button span,
+.case-trigger span,
+.service-arrow,
+.header-cta span,
+.text-link span {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.button:hover span,
+.case-trigger:hover span,
+.header-cta:hover span,
+.text-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+.service-card:hover .service-arrow {
+  transform: translate(4px, -4px);
+  color: var(--terracotta);
+}
+
+/* 3. Founder Avatars Hover Focus & Color Aura */
+.avatar-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.35s ease,
+              filter 0.35s ease,
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.avatars-overlap:hover .avatar-card:not(:hover) {
+  opacity: 0.68;
+  filter: grayscale(18%);
+  transform: scale(0.96);
+}
+
+.avatar-card-one:hover {
+  box-shadow: 0 14px 36px rgba(221, 104, 75, 0.45), 0 0 0 3px var(--terracotta) !important;
+}
+
+.avatar-card-two:hover {
+  box-shadow: 0 14px 36px rgba(243, 209, 112, 0.55), 0 0 0 3px var(--yellow) !important;
+}
+
+.avatar-card-three:hover {
+  box-shadow: 0 14px 36px rgba(197, 182, 236, 0.55), 0 0 0 3px var(--lilac) !important;
+}
+
+/* 4. Numbers Don't Lie Counter Card Lift */
+.number-card {
+  position: relative;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease,
+              background 0.35s ease;
+  will-change: transform;
+}
+
+.number-card:hover {
+  transform: translateY(-6px);
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(13, 13, 13, 0.08);
+  border-color: rgba(221, 104, 75, 0.4);
+}
+
+.number-card strong {
+  transition: color 0.3s ease;
+}
+
+.number-card:hover strong {
+  color: var(--terracotta);
+}
+
+/* 5. Process Cards Dynamic Depth & Number Pulse */
+.process-card {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease,
+              background 0.35s ease;
+}
+
+.process-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.07);
+  border-color: rgba(221, 104, 75, 0.45);
+  background: #ffffff;
+}
+
+.process-card .step-num {
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+
+.process-card:hover .step-num {
+  color: var(--terracotta);
+  transform: scale(1.1);
+}
+
+/* 6. Comparison Table Row Hover Glow */
+.comparison-row:not(.comparison-head) {
+  transition: background 0.25s ease, transform 0.25s ease;
+  border-radius: 4px;
+}
+
+.comparison-row:not(.comparison-head):hover {
+  background: rgba(221, 104, 75, 0.05);
+}
+
+/* 7. Marquee Client Cards Polish */
+.marquee-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease,
+              background 0.3s ease;
+}
+
+.marquee-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(221, 104, 75, 0.5);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+  background: #ffffff;
+}
+
+/* 8. Portfolio Cards Hover Pop */
+.portfolio-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 54px rgba(0, 0, 0, 0.12);
+}
+
+.portfolio-card .case-trigger {
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.portfolio-card:hover .case-trigger {
+  background: var(--terracotta);
+  color: var(--paper);
+  border-color: var(--terracotta);
+}
+
+/* 9. Services List Interactive Row Lift */
+.service-card {
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.service-card:hover {
+  background: rgba(255, 255, 255, 0.65);
+  border-color: rgba(221, 104, 75, 0.35);
+  transform: translateX(4px);
+}
+
+/* 10. Form Input Focus Ring */
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+  border-color: var(--terracotta) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(221, 104, 75, 0.2) !important;
+}
+
+/* 11. Modal Polish Entrance */
+.case-modal,
+.service-modal {
+  animation: modalScaleIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

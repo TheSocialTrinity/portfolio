@@ -19,8 +19,16 @@ export default function Home() {
   const [selectedService, setSelectedService] = useState<string | null>(null);
 
   useEffect(() => {
-    // Intersection Observer for .reveal animations
     const reveals = document.querySelectorAll('.reveal');
+
+    // Reveal elements currently inside viewport immediately
+    reveals.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add('visible');
+      }
+    });
+
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -31,21 +39,19 @@ export default function Home() {
             }
           });
         },
-        { threshold: 0.05, rootMargin: '50px' }
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px'
+        }
       );
-      reveals.forEach((el) => observer.observe(el));
 
-      // Fallback to guarantee visibility across all viewports
-      const timer = setTimeout(() => {
-        reveals.forEach((el) => el.classList.add('visible'));
-      }, 300);
+      reveals.forEach((el) => {
+        if (!el.classList.contains('visible')) {
+          observer.observe(el);
+        }
+      });
 
-      return () => {
-        clearTimeout(timer);
-        observer.disconnect();
-      };
-    } else {
-      reveals.forEach((el) => el.classList.add('visible'));
+      return () => observer.disconnect();
     }
   }, []);
 

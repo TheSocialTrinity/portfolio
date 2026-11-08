@@ -1,12 +1,22 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 40);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="site-header">
+    <header className={"site-header" + (isScrolled ? " header-scrolled" : "")}>
       <a href="#" className="wordmark" aria-label="The Social Trinity home">
         <span className="wordmark-mark" aria-hidden="true">
           <i></i>
@@ -17,7 +27,7 @@ export default function Navbar() {
       </a>
 
       <button
-        className={`menu-toggle ${isOpen ? 'is-open' : ''}`}
+        className={"menu-toggle" + (isOpen ? " is-open" : "")}
         type="button"
         aria-expanded={isOpen}
         aria-controls="primary-navigation"
@@ -31,7 +41,7 @@ export default function Navbar() {
 
       <nav
         id="primary-navigation"
-        className={`main-nav ${isOpen ? 'is-open' : ''}`}
+        className={"main-nav" + (isOpen ? " is-open" : "")}
         aria-label="Primary"
       >
         <a href="#services" onClick={() => setIsOpen(false)}>Services</a>
